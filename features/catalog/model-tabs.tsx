@@ -36,7 +36,7 @@ export async function ModelTabs({ categories, selected, quickCount }: Props) {
   ];
 
   return (
-    <nav aria-label={t("models")} className="-mx-5 mb-5 flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:thin] lg:hidden">
+    <nav aria-label={t("models")} className="-mx-5 mb-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:thin] lg:hidden">
       {/* past a handful of models the row is a long swipe: the whole list is one tap away */}
       {categories.length > 6 && (
         <ModelPicker

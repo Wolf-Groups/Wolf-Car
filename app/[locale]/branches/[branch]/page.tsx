@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -129,7 +130,10 @@ export default async function BranchPage({ params }: { params: Params }) {
                   <b className="block text-[18px] leading-[1.4] font-extrabold">{t("accessories")}</b>
                   <span className="text-[15px] text-ink-2">{t("accessoriesBlurb")}</span>
                 </span>
-                <span className="text-[15px] font-bold text-accent-ink">{services("details")}</span>
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-accent-ink">
+                  {services("details")}
+                  <ArrowUpRight className="size-[18px] rtl:-scale-x-100" strokeWidth={2.2} aria-hidden="true" />
+                </span>
               </Link>
               <ServiceCards locale={locale} only={BRANCH_SERVICES[b.id]} />
             </section>
