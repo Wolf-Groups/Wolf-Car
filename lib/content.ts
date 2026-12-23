@@ -8,6 +8,8 @@ export interface Service {
   topic?: string;
   /** an in-page anchor ("#catalog") or a site page ("/packages") */
   href?: string;
+  /** the page about this service, behind the card's title */
+  page?: string;
   linkLabel: string;
   photoAlt: string;
   /** 1600×900 (PPF 1600×700), subject centred — the cards crop the edges */
@@ -36,6 +38,7 @@ const SERVICES: Record<Locale, Service[]> = {
     },
     {
       title: "حماية PPF وعازل وتظليل",
+      page: "/services/ppf",
       blurb: "فيلم حماية XPEL لجميع أنواع السيارات، مع عازل حراري وتظليل للزجاج.",
       href: "/packages",
       linkLabel: "شاهد الباقات والأسعار",
@@ -44,6 +47,7 @@ const SERVICES: Record<Locale, Service[]> = {
     },
     {
       title: "برمجة وتشخيص",
+      page: "/services/car-programming",
       blurb: "برمجة وتحديثات، باشتراك سنوي أو لمرة واحدة.",
       topic: "البرمجة والتشخيص",
       linkLabel: "استفسر عبر واتساب",
@@ -60,10 +64,11 @@ const SERVICES: Record<Locale, Service[]> = {
     },
     {
       title: "زيوت وصيانة",
+      page: "/services/maintenance",
       blurb: "تغيير الزيت والفلاتر والصيانة الدورية.",
       topic: "الزيوت والصيانة",
       linkLabel: "استفسر عبر واتساب",
-      photoAlt: "صورة صيانة",
+      photoAlt: "صيانة محرك سيارة",
       image: SERVICE_IMAGES.maintenance,
     },
   ],
@@ -78,6 +83,7 @@ const SERVICES: Record<Locale, Service[]> = {
     },
     {
       title: "PPF, Insulation & Tinting",
+      page: "/services/ppf",
       blurb: "XPEL protective film for all car types, plus heat insulation and window tinting.",
       href: "/packages",
       linkLabel: "See packages & prices",
@@ -86,6 +92,7 @@ const SERVICES: Record<Locale, Service[]> = {
     },
     {
       title: "Programming & Diagnostics",
+      page: "/services/car-programming",
       blurb: "Programming and updates, yearly subscription or one-time.",
       topic: "Programming & diagnostics",
       linkLabel: "Ask on WhatsApp",
@@ -102,10 +109,11 @@ const SERVICES: Record<Locale, Service[]> = {
     },
     {
       title: "Oils & Maintenance",
+      page: "/services/maintenance",
       blurb: "Oil changes, filters, and routine maintenance.",
       topic: "Oils & maintenance",
       linkLabel: "Ask on WhatsApp",
-      photoAlt: "Maintenance photo",
+      photoAlt: "Working on a car engine",
       image: SERVICE_IMAGES.maintenance,
     },
   ],
@@ -165,10 +173,10 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
   { name: "Mohammad Zahid", text: "Good job", rating: 5, branch: "gharrafa" },
 ];
 
-/** Each branch's Google rating and its listing. Update the numbers from Google now and then. */
+/** Each branch's Google rating and its listing. Update the numbers from Google now and then (last read 2026-12-23). */
 export const GOOGLE_RATINGS: { branch: BranchId; rating: string; count: number; url: string }[] = [
-  { branch: "binomran", rating: "5.0", count: 9, url: "https://share.google/YZWDu79vQCysrXZsq" },
-  { branch: "gharrafa", rating: "4.8", count: 25, url: "https://share.google/aajPmo5exVWZ5yP5Z" },
+  { branch: "binomran", rating: "4.3", count: 17, url: "https://share.google/YZWDu79vQCysrXZsq" },
+  { branch: "gharrafa", rating: "4.5", count: 32, url: "https://share.google/aajPmo5exVWZ5yP5Z" },
 ];
 
 export interface CarBrand {
@@ -321,7 +329,7 @@ export const WOLFOS = {
   /** the download page with the Leopard already chosen */
   download: (locale: Locale) => `${WOLFOS_ORIGIN}/${locale}/download?brand=byd-leopard`,
   /** as WolfOS's own site gives them */
-  stats: { screens: 3, apps: 61, themes: 6 },
+  stats: { screens: 3, apps: 57, themes: 6 },
 };
 
 /**

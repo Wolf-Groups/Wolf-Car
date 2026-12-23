@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactProvider } from "@/components/ContactProvider";
 import { Header } from "@/components/Header";
@@ -17,6 +18,14 @@ import { StickyBar } from "@/components/StickyBar";
 import { WolfOs } from "@/components/WolfOs";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const t = await getTranslations({ locale: resolved, namespace: "Meta" });
+  return pageMetadata({ locale: resolved, path: "", title: t("title"), description: t("description") });
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;

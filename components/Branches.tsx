@@ -1,9 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink, SectionHead, Wrap } from "./Button";
 import { Icon } from "./Icon";
+import { Link } from "@/i18n/navigation";
 import { getBranchList, getHours, telLink, waLink } from "@/lib/branches";
 
-export async function Branches() {
+/** Both branches with their maps. `heading` is off where the page has a title of its own. */
+export async function Branches({ heading = true }: { heading?: boolean }) {
   const locale = await getLocale();
   const t = await getTranslations("Branches");
   const common = await getTranslations("Common");
@@ -11,9 +13,9 @@ export async function Branches() {
   const hours = getHours(locale);
 
   return (
-    <section id="branches" className="bg-sand py-14 lg:py-20">
+    <section id="branches" className={heading ? "bg-sand py-14 lg:py-20" : "bg-sand pt-7 pb-14"}>
       <Wrap>
-        <SectionHead label={t("label")} title={t("title")} body={t("body")} />
+        {heading && <SectionHead label={t("label")} title={t("title")} body={t("body")} />}
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {branchList.map((b) => (
             <article
@@ -30,7 +32,11 @@ export async function Branches() {
                 />
               </div>
               <div className="px-5 pt-[18px] pb-5">
-                <h3 className="text-[22px] font-extrabold">{b.name}</h3>
+                <h3 className="text-[22px] font-extrabold">
+                  <Link href={`/branches/${b.slug}`} className="hover:underline hover:underline-offset-4">
+                    {b.name}
+                  </Link>
+                </h3>
                 <div className="mt-1.5 mb-4 grid gap-1 text-[15px] text-ink-2">
                   <div className="flex items-center gap-2">
                     <Icon name="pin" className="size-[18px] text-muted" />

@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * Figures from the Wolf Group company profile (wolf-groups.com). The group
@@ -48,7 +49,7 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolved, namespace: "About" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ locale: resolved, path: "/about", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function AboutPage({

@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { CustomerCar } from "@/lib/api/types";
 
 export interface YourCarsProps {
-  /** the ?category= on screen, marked as the current car */
+  /** the category on screen, marked as the current car */
   selected?: string;
 }
 

@@ -4,6 +4,8 @@ export type BranchId = "binomran" | "gharrafa";
 
 export interface Branch {
   id: BranchId;
+  /** the branch's own page: /branches/<slug> */
+  slug: string;
   name: string;
   /** short form without the "branch" prefix, for compact UI like booking pills */
   short: string;
@@ -14,13 +16,23 @@ export interface Branch {
   /** Google Maps embed for the branch card (plus code, so no API key is needed) */
   mapEmbed: string;
   mapTitle: string;
+  /** its Google Maps listing, the one with the reviews */
+  listing: string;
+  lat: number;
+  lng: number;
 }
+
+/** What is the same in both languages. The listing numbers and coordinates are Google's own (read 2026-12-23). */
+const PLACES: Record<BranchId, Pick<Branch, "slug" | "listing" | "lat" | "lng">> = {
+  binomran: { slug: "bin-omran", listing: "https://www.google.com/maps?cid=5849113128412707742", lat: 25.3152566, lng: 51.4949598 },
+  gharrafa: { slug: "al-gharrafa", listing: "https://www.google.com/maps?cid=3052073004761579925", lat: 25.326971, lng: 51.4645535 },
+};
 
 const embed = (plusCode: string, lang: Locale) =>
   `https://maps.google.com/maps?q=${encodeURIComponent(`${plusCode} Doha`)}&hl=${lang}&z=16&output=embed`;
 
 /** Confirmed 2026-09-17. The old Bin Omran number 71009848 is dead — do not use. */
-const BRANCHES: Record<Locale, Record<BranchId, Branch>> = {
+const BRANCHES: Record<Locale, Record<BranchId, Omit<Branch, keyof (typeof PLACES)[BranchId]>>> = {
   ar: {
     binomran: {
       id: "binomran",
@@ -81,12 +93,13 @@ const GREETING: Record<Locale, string> = {
   en: "Hello, I'm contacting you from the website",
 };
 
-export function getBranches(locale: Locale) {
-  return BRANCHES[locale];
+export function getBranches(locale: Locale): Record<BranchId, Branch> {
+  const b = BRANCHES[locale];
+  return { binomran: { ...b.binomran, ...PLACES.binomran }, gharrafa: { ...b.gharrafa, ...PLACES.gharrafa } };
 }
 
 export function getBranchList(locale: Locale): Branch[] {
-  const b = BRANCHES[locale];
+  const b = getBranches(locale);
   return [b.binomran, b.gharrafa];
 }
 
@@ -106,6 +119,12 @@ export function waLink(locale: Locale, branch: BranchId, message?: string): stri
   const greeting = GREETING[locale];
   const text = message ? `${greeting}. ${message}` : greeting;
   return `https://wa.me/${BRANCHES[locale][branch].wa}?text=${encodeURIComponent(text)}`;
+}
+
+/** "+97471008939" → "7100 8939" */
+export function prettyTel(tel: string): string {
+  const local = tel.replace("+974", "");
+  return `${local.slice(0, 4)} ${local.slice(4)}`;
 }
 
 export function telLink(locale: Locale, branch: BranchId): string {

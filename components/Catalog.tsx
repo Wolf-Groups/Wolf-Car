@@ -5,6 +5,7 @@ import { SectionHead, Wrap, buttonClass } from "./Button";
 import { WhatsAppButton } from "./ContactButtons";
 import { categoryName } from "@/features/catalog/category-name";
 import { Link } from "@/i18n/navigation";
+import { catalogPath } from "@/lib/catalog-pages";
 import { fetchPublicCategories } from "@/lib/public-catalog";
 
 /** How many car models the landing page shows; the rest live on /products. */
@@ -45,7 +46,7 @@ export async function Catalog() {
                 return (
                   <li key={c.id}>
                     <Link
-                      href={{ pathname: "/products", query: { category: c.id } }}
+                      href={catalogPath(c)}
                       className={`group relative flex h-[176px] flex-col justify-between overflow-hidden rounded-[18px] p-4 md:h-[240px] md:rounded-[22px] md:p-8 ${tone.card}`}
                     >
                       <div className="relative z-10 md:max-w-[52%]">

@@ -9,6 +9,7 @@ import { EmptyState, ErrorState, LoadingRows, NoAccess } from "@/components/app/
 import { useAuth } from "@/features/auth/auth-provider";
 import { api } from "@/lib/api/client";
 import type { AnalyticsSummary } from "@/lib/api/types";
+import { knownCarName } from "@/lib/catalog-pages";
 import { formatDate, formatNumber, qatarDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useUrlState } from "../shared/url-state";
@@ -100,11 +101,15 @@ function Analytics() {
 
 function Report({ data, days }: { data: AnalyticsSummary; days: number }) {
   const t = useTranslations("Analytics");
+  const locale = useLocale();
   const { totals: now, previous: before } = data;
   const contacts = (x: AnalyticsSummary["totals"]) => x.whatsappOrder + x.whatsappBooking + x.whatsappChat + x.calls;
   const pageName = (path: string) => {
     const key = path === "/" ? "home" : path.slice(1);
-    return t.has(`pageNames.${key}`) ? t(`pageNames.${key}`) : path;
+    if (t.has(`pageNames.${key}`)) return t(`pageNames.${key}`);
+    // a car's own page goes by the car's name
+    const car = /^\/products\/([^/]+)$/.exec(path)?.[1];
+    return car ? knownCarName(car, locale) : path;
   };
 
   return (

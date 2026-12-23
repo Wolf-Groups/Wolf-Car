@@ -3,13 +3,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Wrap } from "./Button";
 import { Icon } from "./Icon";
 import { Link } from "@/i18n/navigation";
-import { getBranchList } from "@/lib/branches";
+import { getBranchList, prettyTel } from "@/lib/branches";
+import { knownCarName } from "@/lib/catalog-pages";
 import { LOGO, SOCIAL } from "@/lib/content";
+import { getServicePage, SERVICE_PAGE_IDS, servicePath } from "@/lib/service-pages";
 
-function prettyTel(tel: string) {
-  const local = tel.replace("+974", "");
-  return `${local.slice(0, 4)} ${local.slice(4)}`;
-}
+/** The cars with the fullest catalogues. A fixed list: the footer is on pages that do not wait for the API. */
+const CARS = ["byd-leopard-5", "byd-leopard-8", "byd-leopard-7", "jetour-t2", "jetour-g700", "gwm-tank-500"] as const;
 
 export async function Footer() {
   const locale = await getLocale();
@@ -36,7 +36,11 @@ export async function Footer() {
 
           {branchList.map((b) => (
             <div key={b.id}>
-              <h4 className="mb-1.5 text-[15px] font-bold text-white">{b.name}</h4>
+              <h4 className="mb-1.5 text-[15px] font-bold text-white">
+                <Link href={`/branches/${b.slug}`} className="hover:underline hover:underline-offset-4">
+                  {b.name}
+                </Link>
+              </h4>
               <a href={`tel:${b.tel}`} dir="ltr" className="inline-flex min-h-11 items-center hover:text-white">
                 {prettyTel(b.tel)}
               </a>
@@ -86,6 +90,10 @@ export async function Footer() {
             </p>
           </div>
         </div>
+        <div className="mt-6 grid gap-x-6 gap-y-5 border-t border-[#2C2C2C] pt-5 md:grid-cols-2">
+          <FooterLinks title={t("servicesTitle")} links={SERVICE_PAGE_IDS.map((id) => ({ href: servicePath(id), label: getServicePage(locale, id).name }))} />
+          <FooterLinks title={t("carsTitle")} links={CARS.map((slug) => ({ href: `/products/${slug}`, label: knownCarName(slug, locale) }))} />
+        </div>
         <div className="mt-[26px] flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-[#2C2C2C] pt-4 text-[13px] text-[#8F8F8F]">
           <span>{t("copyright")}</span>
           <nav aria-label={t("linksAria")} className="flex flex-wrap gap-x-4 gap-y-1">
@@ -108,5 +116,22 @@ export async function Footer() {
         </div>
       </Wrap>
     </footer>
+  );
+}
+
+function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <nav aria-label={title}>
+      <h4 className="mb-1 text-[15px] font-bold text-white">{title}</h4>
+      <ul className="flex flex-wrap gap-x-4">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="inline-flex min-h-10 items-center hover:text-white">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

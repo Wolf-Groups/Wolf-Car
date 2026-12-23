@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export interface ModelChoice {
   key: string;
-  href: "/products" | { pathname: "/products"; query: { category: string } };
+  href: string;
   name: string;
   count: number;
   active: boolean;

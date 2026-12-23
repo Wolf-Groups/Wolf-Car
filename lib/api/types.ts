@@ -233,7 +233,7 @@ export interface WebOrderItem {
   thumbUrl: string;
 }
 
-/** A car model the signed-in customer drives (the API's CustomerCarView); `id` is the catalogue's ?category=. */
+/** A car model the signed-in customer drives (the API's CustomerCarView); `id` is the catalogue category's. */
 export interface CustomerCar {
   id: string;
   name: string;
