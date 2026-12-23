@@ -36,6 +36,8 @@ export interface CatalogViewProps {
   packagesFrom: number | null;
   /** what the page says below the products */
   children?: ReactNode;
+  /** a way from the banner straight to a part of it */
+  jump?: { href: string; label: string };
 }
 
 /**
@@ -43,7 +45,7 @@ export interface CatalogViewProps {
  * product line (/products/<slug>): prices and a basket that is sent to the Bin
  * Omran branch on WhatsApp or paid online. No barcodes.
  */
-export async function CatalogView({ title, body, crumbs, categories, selected, quick = false, quickCount, products, packagesFrom, children }: CatalogViewProps) {
+export async function CatalogView({ title, body, crumbs, categories, selected, quick = false, quickCount, products, packagesFrom, children, jump }: CatalogViewProps) {
   const locale = await getLocale();
   const t = await getTranslations("ProductsPage");
   const pkg = await getTranslations("Packages");
@@ -71,6 +73,11 @@ export async function CatalogView({ title, body, crumbs, categories, selected, q
                 {title}
               </h1>
               <p className="mt-2 max-w-[440px] text-[15px] text-white/70">{body}</p>
+              {jump && (
+                <a href={jump.href} className="mt-1 inline-flex min-h-11 items-center text-[15px] font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                  {jump.label}
+                </a>
+              )}
             </div>
             {/* on a phone the van is decoration that pushes the products off the first screen; a chosen car keeps its picture */}
             <div className={cn("relative md:block md:h-full", selected ? "h-[104px]" : "hidden")}>

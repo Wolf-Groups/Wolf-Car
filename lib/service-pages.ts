@@ -192,7 +192,7 @@ const AR: Record<ServicePageId, ServicePageCopy> = {
       },
       {
         q: "ما هو تطبيق الذيب WolfOS؟",
-        a: "تطبيق من وولف كار لشاشات السيارة: تطبيقات على شاشة الراكب وشاشة العدادات، وبيانات السيارة المباشرة، وخلفيات. يعمل على ليوبارد وجيتور G700 وتانك 500 و 700 وهافال ودينزا وآي كار V27. سعره {wolfYear} ريال لسنة أو {wolfLife} ريال مدى الحياة لكل سيارة.",
+        a: "تطبيق من وولف كار للسيارات الصينية: تطبيقات على شاشة الراكب وشاشة العدادات، وبيانات السيارة المباشرة، وخلفيات. يعمل على ليوبارد وجيتور G700 وتانك 500 و 700 وهافال ودينزا وآي كار V27. سعره {wolfYear} ريال لسنة أو {wolfLife} ريال مدى الحياة لكل سيارة.",
       },
       {
         q: "هل تبرمجون السيارة في البيت؟",
@@ -430,7 +430,7 @@ const EN: Record<ServicePageId, ServicePageCopy> = {
       },
       {
         q: "What is WolfOS?",
-        a: "Wolf Car's own app for the car's screens: apps on the passenger and instrument screens, live car data and wallpapers. It runs on BYD Leopard, Jetour G700, Tank 500 and 700, Haval, Denza and iCAR V27, and costs {wolfYear} QAR for a year or {wolfLife} QAR for the life of the car.",
+        a: "Wolf Car's own app for Chinese cars: apps on the passenger and instrument screens, live car data and wallpapers. It runs on BYD Leopard, Jetour G700, Tank 500 and 700, Haval, Denza and iCAR V27, and costs {wolfYear} QAR for a year or {wolfLife} QAR for the life of the car.",
       },
       { q: "Do you program cars at home?", a: "Yes, programming is part of our home service. The fee depends on the area." },
     ],

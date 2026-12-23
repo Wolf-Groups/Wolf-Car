@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { formatNumber } from "@/lib/format";
+import { formatAmount } from "@/lib/format";
 import type { PriceTableData } from "@/lib/service-prices";
 
 /** Prices in QAR: services down, packages or films across (or one price column). */
@@ -32,7 +32,7 @@ export async function PriceTable({ caption, first, data }: { caption: string; fi
               </th>
               {r.cells.map((price, i) => (
                 <td key={columns[i]} className="px-2 py-3 text-center font-extrabold tabular-nums sm:px-4">
-                  {price === null ? "-" : formatNumber(price, locale)}
+                  {price === null ? "-" : formatAmount(price, locale)}
                 </td>
               ))}
             </tr>

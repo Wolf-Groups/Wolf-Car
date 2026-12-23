@@ -64,7 +64,7 @@ export async function ServicePrices({ id, data, locale }: { id: ServicePageId; d
             <PriceTable key={g.kind} caption={t(`kinds.${g.kind}`)} first={t("service")} data={list(g.items)} />
           ))}
         </Columns>
-        <Link href={`/products/${QUICK_SERVICE}`} className={buttonClass("outline", "md", "mt-4 whitespace-normal! text-center")}>
+        <Link href={`/products/${QUICK_SERVICE}`} className={buttonClass("outline", "md", "mt-4 py-2.5! leading-snug whitespace-normal! text-center")}>
           {t("quickLink")}
         </Link>
       </Block>

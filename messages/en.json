@@ -530,7 +530,7 @@
     "careTable": "Polishing and ceramic prices",
     "programmingTable": "{make} programming",
     "wolfOsTitle": "WolfOS, our app for the car",
-    "wolfOsBody": "Our own app for the car's screens, for a year or for life. The price is for one car.",
+    "wolfOsBody": "Our own app for Chinese cars, for a year or for life. The price is for one car.",
     "wolfOsYear": "One year",
     "wolfOsLife": "Lifetime",
     "wolfOsLink": "More about WolfOS",
@@ -630,7 +630,8 @@
     "quickMetaDescription": "Prices for oil, air and cabin filters, oils and brake pads for Leopard, Jetour, Tank, Haval, ROX and more in Qatar. Order on WhatsApp, fitted at Wolf Car.",
     "qar": "{price} QAR",
     "from": "from {price} QAR",
-    "kindsSeparator": ", "
+    "kindsSeparator": ", ",
+    "jump": "See the price list"
   },
   "BranchPages": {
     "hub": "Branches",

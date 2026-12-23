@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { buttonClass } from "@/components/Button";
 import { PublicPage } from "@/components/PublicPage";
 import { Link } from "@/i18n/navigation";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("NotFound");
+  return { title: t("title"), description: t("body") };
+}
 
 export default async function NotFound() {
   const t = await getTranslations("NotFound");

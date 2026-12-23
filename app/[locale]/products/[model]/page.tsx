@@ -8,8 +8,8 @@ import { CatalogView } from "@/features/catalog/catalog-view";
 import { ModelGuide } from "@/features/catalog/model-guide";
 import { permanentRedirect } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
-import { catalogFacts, catalogFullName, catalogName, catalogPath, catalogSlug, findCategory, QUICK_SERVICE } from "@/lib/catalog-pages";
-import { formatNumber } from "@/lib/format";
+import { catalogFacts, catalogFullName, catalogName, catalogPath, catalogSlug, findCategory, isKnownCar, knownCarName, QUICK_SERVICE } from "@/lib/catalog-pages";
+import { formatAmount } from "@/lib/format";
 import { partGroups, pricedItems, priceRange } from "@/lib/part-types";
 import { fetchPublicCatalog, fetchPublicCategories, fetchPublicQuickService, fetchPublicServices } from "@/lib/public-catalog";
 import { collectionSchema } from "@/lib/schema";
@@ -34,11 +34,19 @@ const load = cache(async (locale: Locale, rawSlug: string) => {
 
   const t = await getTranslations({ locale, namespace: "CarPage" });
   const facts = category ? catalogFacts(category) : null;
+  // the API is down for a moment: a car we know keeps its name, and its place in the search results
+  const offline = categories === null && isKnownCar(slug);
   const items = pricedItems(products ?? []);
   const range = priceRange(items);
-  const min = range && formatNumber(range.min, locale);
-  const car = facts?.kind === "car";
-  const name = quick ? t("quickTitle") : category ? catalogName(category, locale) : slug;
+  const min = range && formatAmount(range.min, locale);
+  const car = facts?.kind === "car" || offline;
+  const name = quick
+    ? t("quickTitle")
+    : category
+      ? catalogName(category, locale)
+      : offline
+        ? knownCarName(slug, locale)
+        : (await getTranslations({ locale, namespace: "ProductsPage" }))("title");
   const full = category ? catalogFullName(category, locale) : name;
   // three kinds of part, as they read inside a sentence
   const kinds = car
@@ -78,7 +86,7 @@ const load = cache(async (locale: Locale, rawSlug: string) => {
     body,
     metaTitle: quick ? t("quickMetaTitle") : car ? t("metaTitle", { car: name }) : t("lineMetaTitle", { name: full }),
     path: category ? catalogPath(category) : `/products/${slug}`,
-    indexed: quick || (facts?.indexed ?? false),
+    indexed: quick || offline || (facts?.indexed ?? false),
   };
 });
 
@@ -91,15 +99,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /** One car model or product line: its products, then its price list, its services and its questions. */
-export default async function ModelPage({ params }: { params: Params }) {
+export default async function ModelPage({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale: raw, model } = await params;
   const locale = localeOf(raw);
   setRequestLocale(locale);
   const page = await load(locale, model);
-  // one address per page: an id, or capitals, leads to it
-  if (page.category && page.path !== `/products/${model}`) permanentRedirect({ href: page.path, locale });
+  // one address per page: an id, or capitals, leads to it, with the rest of the address (utm_source)
+  if (page.category && page.path !== `/products/${model}`) {
+    const query = await searchParams;
+    permanentRedirect({ href: Object.keys(query).length > 0 ? { pathname: page.path, query } : page.path, locale });
+  }
 
   const t = await getTranslations("ProductsPage");
+  const guide = await getTranslations("CarPage");
   const [services, quickProducts] = await Promise.all([fetchPublicServices(), page.quick ? page.products : fetchPublicQuickService()]);
 
   return (
@@ -116,6 +128,7 @@ export default async function ModelPage({ params }: { params: Params }) {
       quickCount={groupVariants(quickProducts ?? []).length}
       products={page.products}
       packagesFrom={lowestPrice(services?.services ?? [])}
+      jump={page.items.length > 0 ? { href: "#price-list", label: guide("jump") } : undefined}
     >
       {page.products !== null && page.items.length > 0 && (
         <ModelGuide

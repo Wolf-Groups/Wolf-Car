@@ -52,7 +52,7 @@ ${lines.map(link).join("\n")}
 - Payment in installments with PayLater: 4 installments for orders from 300 to 5,999 QAR, 6 from 6,000 to 9,999 QAR, 12 from 10,000 QAR.
 - Home service covers accessory fitting, tinting and programming; the fee depends on the area. PPF is fitted at the Bin Omran workshop only.
 - Towing to a Wolf Car branch is free on bills over 1,000 QAR.
-- WolfOS (تطبيق الذيب) is Wolf Car's own app for the screens of Chinese cars: ${WOLFOS.site("en")}
+- WolfOS (تطبيق الذيب) is Wolf Car's own app for Chinese cars (BYD Leopard, Jetour, Denza and more): ${WOLFOS.site("en")}
 
 ## Contact
 

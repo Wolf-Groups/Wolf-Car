@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import type { PublicCategory, PublicProduct, ServiceCatalog } from "@/lib/api/types";
 import { catalogSlug } from "@/lib/catalog-pages";
-import { formatNumber } from "@/lib/format";
+import { formatAmount } from "@/lib/format";
 import { maintenanceItems, type MaintenanceItem } from "@/lib/maintenance";
 import { isProgramming, programmingItems, wolfOsPrices, type ProgrammingItem, type WolfOsPrices } from "@/lib/programming";
 import { fetchPublicCatalog, fetchPublicCategories, fetchPublicServices } from "@/lib/public-catalog";
@@ -56,7 +56,7 @@ export function servicePageData(locale: Locale, catalog: ServiceCatalog, softwar
     pads: priceOf("Brake pad replacement"),
     gearOil: priceOf("Gearbox oil change, 4 cylinders"),
   };
-  const figures = Object.fromEntries(Object.entries(numbers).flatMap(([k, v]) => (v === undefined ? [] : [[k, formatNumber(v, locale)]])));
+  const figures = Object.fromEntries(Object.entries(numbers).flatMap(([k, v]) => (v === undefined ? [] : [[k, formatAmount(v, locale)]])));
   return { catalog, programming, wolfOs, maintenance, figures };
 }
 

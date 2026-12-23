@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { PublicCategory, PublicProduct, ServiceCatalog } from "@/lib/api/types";
 import { catalogFacts, catalogName, catalogPath, catalogSlug, relatedCars } from "@/lib/catalog-pages";
-import { formatNumber } from "@/lib/format";
+import { formatAmount } from "@/lib/format";
 import { partGroups, partTitle, priceRange, type PricedItem } from "@/lib/part-types";
 import { programmingFor } from "@/lib/programming";
 import type { FaqItem } from "@/lib/schema";
@@ -40,8 +40,8 @@ export async function ModelGuide({ locale, name, category, categories, products,
   const car = facts?.kind === "car";
   const range = priceRange(items);
   if (!range) return null;
-  const min = formatNumber(range.min, locale);
-  const max = formatNumber(range.max, locale);
+  const min = formatAmount(range.min, locale);
+  const max = formatAmount(range.max, locale);
   // a car's parts and "Quick service" by kind of part; a product line in one list
   const groups =
     car || !category ? partGroups(products).map((g) => ({ ...g, title: t(`types.${g.type}`) })) : [{ title: t("all"), items: [...items], from: range.min }];
@@ -70,7 +70,7 @@ export async function ModelGuide({ locale, name, category, categories, products,
             min,
             max,
             kinds: list.format(
-              groups.slice(0, 4).map((g) => t("faqKind", { kind: g.title, price: formatNumber(g.from, locale) })),
+              groups.slice(0, 4).map((g) => t("faqKind", { kind: g.title, price: formatAmount(g.from, locale) })),
             ),
           }),
         },
@@ -80,7 +80,7 @@ export async function ModelGuide({ locale, name, category, categories, products,
               {
                 q: t("faqProgramQ", { car: name }),
                 a: t("faqProgramA", {
-                  list: list.format(programming.slice(0, 5).map((p) => t("faqProgramItem", { name: p.name, price: formatNumber(p.price, locale) }))),
+                  list: list.format(programming.slice(0, 5).map((p) => t("faqProgramItem", { name: p.name, price: formatAmount(p.price, locale) }))),
                 }),
               },
             ]
@@ -90,9 +90,9 @@ export async function ModelGuide({ locale, name, category, categories, products,
               {
                 q: t("faqPpfQ", { car: name }),
                 a: t("faqPpfA", {
-                  min: formatNumber(prices.ppfSuv, locale),
-                  max: formatNumber(prices.ppfSuvTop, locale),
-                  front: formatNumber(prices.frontSuv, locale),
+                  min: formatAmount(prices.ppfSuv, locale),
+                  max: formatAmount(prices.ppfSuvTop, locale),
+                  front: formatAmount(prices.frontSuv, locale),
                 }),
               },
             ]
@@ -113,7 +113,7 @@ export async function ModelGuide({ locale, name, category, categories, products,
               <summary className="flex min-h-[60px] cursor-pointer items-center justify-between gap-3 px-4 py-2.5">
                 <span className="leading-snug">
                   <b className="block text-[16px] font-extrabold">{g.title}</b>
-                  <small className="block text-[13px] text-muted tabular-nums">{t("group", { count: g.items.length, price: formatNumber(g.from, locale) })}</small>
+                  <small className="block text-[13px] text-muted tabular-nums">{t("group", { count: g.items.length, price: formatAmount(g.from, locale) })}</small>
                 </span>
                 <Icon name="plus" className="size-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-45" />
               </summary>
@@ -123,7 +123,7 @@ export async function ModelGuide({ locale, name, category, categories, products,
                     <span className="min-w-0">
                       <PartName title={car ? partTitle(item.title) : item.title} />
                     </span>
-                    <span className="shrink-0 font-extrabold tabular-nums">{t("qar", { price: formatNumber(item.price, locale) })}</span>
+                    <span className="shrink-0 font-extrabold tabular-nums">{t("qar", { price: formatAmount(item.price, locale) })}</span>
                   </li>
                 ))}
               </ul>
@@ -151,7 +151,7 @@ export async function ModelGuide({ locale, name, category, categories, products,
                 >
                   <span className="leading-snug">
                     <b className="block text-[16px] font-extrabold">{getServicePage(locale, c.id).name}</b>
-                    {c.from !== undefined && <small className="block text-[13px] text-muted tabular-nums">{t("from", { price: formatNumber(c.from, locale) })}</small>}
+                    {c.from !== undefined && <small className="block text-[13px] text-muted tabular-nums">{t("from", { price: formatAmount(c.from, locale) })}</small>}
                   </span>
                   <ArrowUpRight className="size-[18px] shrink-0 text-accent-ink rtl:-scale-x-100" strokeWidth={2.2} aria-hidden="true" />
                 </Link>
@@ -165,7 +165,7 @@ export async function ModelGuide({ locale, name, category, categories, products,
                 {programming.map((p) => (
                   <li key={p.id} className="flex break-inside-avoid items-baseline justify-between gap-4 border-b border-line px-4 py-2.5 text-[15px]">
                     <span className="min-w-0">{p.name}</span>
-                    <span className="shrink-0 font-extrabold tabular-nums">{t("qar", { price: formatNumber(p.price, locale) })}</span>
+                    <span className="shrink-0 font-extrabold tabular-nums">{t("qar", { price: formatAmount(p.price, locale) })}</span>
                   </li>
                 ))}
               </ul>
@@ -211,7 +211,7 @@ function PartName({ title }: { title: string }) {
 function Heading({ id, title, body }: { id: string; title: string; body?: ReactNode }) {
   return (
     <div className="mb-4">
-      <h2 id={id} className="text-[clamp(21px,4.6vw,28px)] leading-[1.35] font-extrabold text-balance">
+      <h2 id={id} className="scroll-mt-24 text-[clamp(21px,4.6vw,28px)] leading-[1.35] font-extrabold text-balance">
         {title}
       </h2>
       {body && <p className="mt-1 text-[15px] text-ink-2">{body}</p>}

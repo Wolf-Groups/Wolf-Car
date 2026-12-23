@@ -166,6 +166,8 @@ export function catalogFullName(category: Named, locale: string): string {
 /** The name of a page in the list above, for links that do not wait for the API. */
 export const knownCarName = (slug: string, locale: Locale): string => KNOWN.find((k) => k.slug === slug)?.name[locale] ?? slug;
 
+export const isKnownCar = (slug: string): boolean => KNOWN.some((k) => k.slug === slug && k.kind === "car");
+
 /** The last part of the category's address. An unlisted name with no Latin letters falls back to its id. */
 export function catalogSlug(category: Named & { id: string }): string {
   const slug = known(category)?.slug ?? slugify(category.nameEn ?? category.name);
