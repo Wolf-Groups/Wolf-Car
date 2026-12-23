@@ -5,7 +5,9 @@ This repository contains:
 | Part | Where | What |
 |---|---|---|
 | **Website** | `app/[locale]/page.tsx`, `components/` | The public landing page (Arabic/English), with a **Product catalog** footer link and **WolfOS**, our app for the BYD Leopard's screens: an "Our app" button in the header and a section under the hero, both opening wolfcaros.com in a new tab (presses counted in the visitor statistics). Staff sign in at `/login` (not linked from the site). |
-| **Public catalog** | `app/[locale]/products` | Products with image, name, description, category and price. Barcodes never leave the API here. Products without a price cannot be bought online; they are ordered on WhatsApp. |
+| **Public catalog** | `app/[locale]/products` | Products with image, name, description, category and price. Barcodes never leave the API here. Products without a price cannot be bought online; they are ordered on WhatsApp. Each car model and product line has its own page (`/products/byd-leopard-5`) with its price list, services and questions; links from before that (`?category=<id>`) lead there. |
+| **Service and branch pages** | `app/[locale]/services`, `app/[locale]/branches` | One page per service and per branch. The texts are in `lib/service-pages.ts` and `lib/branch-pages.ts`; every price comes from the dashboard, so a text never holds one. |
+| **Search engines and AI assistants** | `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt`, `lib/schema.ts`, `lib/seo.ts` | The list of pages, what may be read, a plain-text summary for AI assistants, and the structured data on the pages. All built from the live catalogue. |
 | **Online checkout** | `app/[locale]/checkout`, `features/shop/`, `api/src/shop/`, `api/src/email/` | A visitor fills a basket and orders without an account (name, mobile, email), paying by card through Tap or at the branch when collecting the parts at Bin Omran. Order emails and "My account" sign-in codes go by email through Brevo. Paid card orders are queued for Odoo. See section 11. |
 | **Staff dashboards** | `app/[locale]/(app)/(staff)` | One login for everyone; the account's role decides the landing page. Products, pricing, orders, users, branches, permissions, activity log, account security. |
 | **Showroom kiosk** | `app/[locale]/(app)/showroom` | Touch screen in each branch: customers pick products, staff submits the order. Own login and session. |
@@ -307,6 +309,7 @@ Then set the GitHub secret `DEPLOY_SSH_USER=deploy` (the workflow falls back to 
 
 - Schema: `api/prisma/schema.prisma`. Migrations: `api/prisma/migrations/` (apply with `npx prisma migrate deploy`).
 - Hand-written SQL at the end of the first migration adds what Prisma can't model: the branch staffing indexes and trigger, CHECK constraints (role ↔ branch, money, quantities, line totals), the deferrable `(branch, position)` unique constraint for reordering, and the append-only activity log. When generating a new migration, review it for accidental `DROP`s of these objects.
+- A new car category added in the dashboard gets its page by itself, addressed by its English name. To give it a chosen address, a corrected name or the maker's other cars beside it, add it to the list in `lib/catalog-pages.ts`. A category with fewer than 5 cards is not offered to search engines.
 - Order lines snapshot the product **name and unit price** at order time; later price or name changes never alter existing orders or receipts.
 - `npm run db:reset` (in `api/`) recreates the dev database, reseeds the accounts and re-imports the legacy catalogue.
 
@@ -314,7 +317,8 @@ Then set the GitHub secret `DEPLOY_SSH_USER=deploy` (the workflow falls back to 
 
 ```
 app/[locale]/page.tsx              landing page (unchanged)
-app/[locale]/products/             public catalogue
+app/[locale]/products/             public catalogue, and a page per car model and product line ([model]/)
+app/[locale]/services/, branches/  a page per service and per branch
 app/[locale]/(app)/(staff)/login   staff sign-in
 app/[locale]/(app)/(staff)/dashboard/…   overview, products, orders, ppf-bookings, reservations, users, branches, permissions, activity, account
 app/[locale]/(app)/showroom/…      showroom sign-in + kiosk
