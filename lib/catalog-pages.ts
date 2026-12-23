@@ -166,7 +166,11 @@ export function catalogFullName(category: Named, locale: string): string {
 /** The name of a page in the list above, for links that do not wait for the API. */
 export const knownCarName = (slug: string, locale: Locale): string => KNOWN.find((k) => k.slug === slug)?.name[locale] ?? slug;
 
-export const isKnownCar = (slug: string): boolean => KNOWN.some((k) => k.slug === slug && k.kind === "car");
+/** A car or product line in the list above, by its address: what its page can still say while the API is down. */
+export function knownPage(slug: string): { kind: "car" | "line"; name: Record<Locale, string>; full: Record<Locale, string> } | undefined {
+  const k = KNOWN.find((entry) => entry.slug === slug);
+  return k && k.kind !== "prices" ? { kind: k.kind, name: k.name, full: k.full ?? k.name } : undefined;
+}
 
 /** The last part of the category's address. An unlisted name with no Latin letters falls back to its id. */
 export function catalogSlug(category: Named & { id: string }): string {
@@ -178,6 +182,17 @@ export const catalogPath = (category: Named & { id: string }): string => `/produ
 
 export function findCategory(categories: readonly PublicCategory[], slug: string): PublicCategory | undefined {
   return categories.find((c) => catalogSlug(c) === slug) ?? categories.find((c) => c.id === slug);
+}
+
+/**
+ * Where a link from before the pages had their own address leads (?category=<id>).
+ * Null while the API cannot say: browsers and search engines keep a permanent redirect.
+ */
+export function oldCategoryPath(id: string, categories: readonly PublicCategory[] | null): string | null {
+  if (id === QUICK_SERVICE) return `/products/${QUICK_SERVICE}`;
+  if (categories === null) return null;
+  const category = categories.find((c) => c.id === id);
+  return category ? catalogPath(category) : "/products";
 }
 
 export interface CatalogFacts {

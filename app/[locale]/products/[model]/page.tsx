@@ -8,7 +8,7 @@ import { CatalogView } from "@/features/catalog/catalog-view";
 import { ModelGuide } from "@/features/catalog/model-guide";
 import { permanentRedirect } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
-import { catalogFacts, catalogFullName, catalogName, catalogPath, catalogSlug, findCategory, isKnownCar, knownCarName, QUICK_SERVICE } from "@/lib/catalog-pages";
+import { catalogFacts, catalogFullName, catalogName, catalogPath, catalogSlug, findCategory, knownPage, QUICK_SERVICE } from "@/lib/catalog-pages";
 import { formatAmount } from "@/lib/format";
 import { partGroups, pricedItems, priceRange } from "@/lib/part-types";
 import { fetchPublicCatalog, fetchPublicCategories, fetchPublicQuickService, fetchPublicServices } from "@/lib/public-catalog";
@@ -34,20 +34,20 @@ const load = cache(async (locale: Locale, rawSlug: string) => {
 
   const t = await getTranslations({ locale, namespace: "CarPage" });
   const facts = category ? catalogFacts(category) : null;
-  // the API is down for a moment: a car we know keeps its name, and its place in the search results
-  const offline = categories === null && isKnownCar(slug);
+  // the API is down for a moment: a page we know keeps its name, and its place in the search results
+  const offline = categories === null ? knownPage(slug) : undefined;
   const items = pricedItems(products ?? []);
   const range = priceRange(items);
   const min = range && formatAmount(range.min, locale);
-  const car = facts?.kind === "car" || offline;
+  const car = (facts ?? offline)?.kind === "car";
   const name = quick
     ? t("quickTitle")
     : category
       ? catalogName(category, locale)
       : offline
-        ? knownCarName(slug, locale)
+        ? offline.name[locale]
         : (await getTranslations({ locale, namespace: "ProductsPage" }))("title");
-  const full = category ? catalogFullName(category, locale) : name;
+  const full = category ? catalogFullName(category, locale) : (offline?.full[locale] ?? name);
   // three kinds of part, as they read inside a sentence
   const kinds = car
     ? partGroups(products ?? [])
@@ -86,7 +86,7 @@ const load = cache(async (locale: Locale, rawSlug: string) => {
     body,
     metaTitle: quick ? t("quickMetaTitle") : car ? t("metaTitle", { car: name }) : t("lineMetaTitle", { name: full }),
     path: category ? catalogPath(category) : `/products/${slug}`,
-    indexed: quick || offline || (facts?.indexed ?? false),
+    indexed: quick || offline !== undefined || (facts?.indexed ?? false),
   };
 });
 

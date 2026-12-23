@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PublicCategory } from "@/lib/api/types";
-import { catalogFacts, catalogFullName, catalogName, catalogPath, catalogSlug, findCategory, relatedCars } from "./catalog-pages";
+import { catalogFacts, catalogFullName, catalogName, catalogPath, catalogSlug, findCategory, knownPage, oldCategoryPath, relatedCars } from "./catalog-pages";
 
 let n = 0;
 const category = (name: string, nameEn: string | null, extra: Partial<PublicCategory> = {}): PublicCategory => ({
@@ -61,6 +61,26 @@ describe("catalogue pages", () => {
     expect(findCategory(all, "jetour-t2")).toBe(t2);
     expect(findCategory(all, t2.id)).toBe(t2);
     expect(findCategory(all, "jetour-t9")).toBeUndefined();
+  });
+
+  it("sends a link from before the pages had their own address to the right page", () => {
+    const t2 = category("الجيتور T2", "Jetour T2");
+    const all = [category("ليوبارد 5", "Leopard 5"), t2];
+    expect(oldCategoryPath(t2.id, all)).toBe("/products/jetour-t2");
+    expect(oldCategoryPath("quick-service", all)).toBe("/products/quick-service");
+    // the category was deleted
+    expect(oldCategoryPath("00000000-0000-4000-8000-999999999999", all)).toBe("/products");
+    // the API did not answer: browsers keep a permanent redirect, so no guess is made
+    expect(oldCategoryPath(t2.id, null)).toBeNull();
+    expect(oldCategoryPath("quick-service", null)).toBe("/products/quick-service");
+  });
+
+  it("knows the cars and product lines by their address without the API, not the price lists", () => {
+    expect(knownPage("byd-leopard-5")).toMatchObject({ kind: "car", name: { en: "Leopard 5" }, full: { en: "BYD Leopard 5" } });
+    expect(knownPage("tesla")).toMatchObject({ kind: "car", name: { ar: "تسلا" }, full: { ar: "تسلا" } });
+    expect(knownPage("wurth")).toMatchObject({ kind: "line", full: { en: "WÜRTH oils, fluids and car care" } });
+    expect(knownPage("tint-xpel")).toBeUndefined();
+    expect(knownPage("jetour-t9")).toBeUndefined();
   });
 
   it("offers search engines the cars and product lines, not price lists or near-empty pages", () => {

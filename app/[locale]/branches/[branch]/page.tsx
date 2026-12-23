@@ -19,10 +19,6 @@ import { PAGE_SHARE_IMAGES } from "@/lib/share-images";
 
 type Params = Promise<{ locale: string; branch: string }>;
 
-export function generateStaticParams() {
-  return getBranchList("ar").map((b) => ({ branch: b.slug }));
-}
-
 async function read(params: Params): Promise<{ locale: Locale; branch: Branch; other: Branch }> {
   const { locale: raw, branch: slug } = await params;
   const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
