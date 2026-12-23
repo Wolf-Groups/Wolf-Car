@@ -72,7 +72,19 @@
     "packages": "الباقات",
     "about": "من نحن",
     "privacy": "سياسة الخصوصية",
-    "terms": "الشروط"
+    "terms": "الشروط",
+    "services": "الخدمات",
+    "services/ppf": "خدمة: حماية PPF",
+    "services/window-tinting": "خدمة: التظليل",
+    "services/car-programming": "خدمة: البرمجة",
+    "services/polishing-ceramic-coating": "خدمة: التلميع والسيراميك",
+    "services/maintenance": "خدمة: الصيانة",
+    "services/home-service": "خدمة: الخدمة المنزلية",
+    "branches": "الفروع",
+    "branches/bin-omran": "فرع بن عمران",
+    "branches/al-gharrafa": "فرع الغرافة",
+    "products/quick-service": "خدمات سريعة",
+    "refund-policy": "سياسة الاسترجاع"
   },
   "devices": "الأجهزة",
   "deviceNames": {

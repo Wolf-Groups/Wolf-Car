@@ -4,12 +4,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/LegalPage";
 import { routing } from "@/i18n/routing";
 import { getTerms } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const t = await getTranslations({ locale: resolved, namespace: "Legal" });
-  return { title: t("metaTitle", { page: getTerms(resolved).title }) };
+  const doc = getTerms(resolved);
+  return pageMetadata({ locale: resolved, path: "/terms", title: t("metaTitle", { page: doc.title }), description: doc.intro });
 }
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {

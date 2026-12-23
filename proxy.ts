@@ -23,7 +23,11 @@ export default function proxy(req: NextRequest) {
       return NextResponse.redirect(new URL(`/${locale}/showroom/login`, req.url));
     }
   }
-  return intl(req);
+  const res = intl(req);
+  // every visitor starts in Arabic (routing.localeDetection is off), so an address without
+  // a language always leads to the same page: a permanent redirect hands its links over to it
+  const location = res.headers.get("location");
+  return res.status === 307 && location ? NextResponse.redirect(new URL(location, req.url), 308) : res;
 }
 
 export const config = {

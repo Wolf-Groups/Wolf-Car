@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { clientMessages } from "@/lib/i18n/client-messages";
+import { siteSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -28,51 +32,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const resolved: Locale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const t = await getTranslations({ locale: resolved, namespace: "Meta" });
-  return {
-    title: t("title"),
-    description: t("description"),
-  };
+  // the pages that search engines should list say the rest themselves (lib/seo.ts)
+  return { metadataBase: new URL(SITE_URL), title: t("title"), description: t("description") };
 }
-
-const OPENING = [
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-    opens: "10:00",
-    closes: "23:00",
-  },
-  { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "16:00", closes: "23:00" },
-];
-
-const SCHEMA = [
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoPartsStore",
-    name: "Wolf Car — Al Gharrafa",
-    alternateName: "وولف كار — الغرافة",
-    telephone: "+97471007113",
-    email: "info@wolfcar.qa",
-    url: "https://wolfcar.qa/",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Souq Al Gharrafa",
-      addressLocality: "Al Rayyan",
-      addressCountry: "QA",
-    },
-    openingHoursSpecification: OPENING,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    name: "Wolf Car Service — Bin Omran",
-    alternateName: "كيو وولف كار لخدمات السيارات — بن عمران",
-    telephone: "+97471008939",
-    email: "info@wolfcar.qa",
-    url: "https://wolfcar.qa/",
-    address: { "@type": "PostalAddress", addressLocality: "Bin Omran, Doha", addressCountry: "QA" },
-    openingHoursSpecification: OPENING,
-  },
-];
 
 export default async function LocaleLayout({
   children,
@@ -96,12 +58,9 @@ export default async function LocaleLayout({
             around it — next/script beforeInteractive emits the same thing. The
             warning is dev-only; the script ships in the HTML and does run. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
-        />
+        <JsonLd nodes={siteSchema(locale)} />
         <SiteAnalytics />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages(await getMessages())}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

@@ -10,6 +10,7 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { CartSheet } from "@/features/catalog/cart-sheet";
 import { ServiceCatalog } from "@/features/packages/service-catalog";
 import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 import { formatMoney } from "@/lib/format";
 import { BUNDLE_COUPON, BUNDLE_SERVICES } from "@/lib/packages";
 import { fetchPublicServices } from "@/lib/public-catalog";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const t = await getTranslations({ locale: resolved, namespace: "Packages" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ locale: resolved, path: "/packages", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /**

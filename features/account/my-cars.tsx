@@ -9,6 +9,7 @@ import { categoryName } from "@/features/catalog/category-name";
 import { shop } from "@/features/shop/shop-api";
 import { Link } from "@/i18n/navigation";
 import type { CustomerCar, PublicCategory } from "@/lib/api/types";
+import { catalogPath } from "@/lib/catalog-pages";
 import { cn } from "@/lib/utils";
 import { EmptyState, SectionTitle } from "./account";
 
@@ -80,7 +81,7 @@ export function CarChip({ car, current = false }: { car: CustomerCar; current?: 
   const locale = useLocale();
   return (
     <Link
-      href={`/products?category=${car.id}`}
+      href={catalogPath(car)}
       aria-current={current ? "page" : undefined}
       className={cn(
         "inline-flex min-h-11 items-center gap-2 rounded-full border bg-surface ps-1.5 pe-4 text-[15px] font-bold transition-colors",

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { SectionHead, Wrap } from "./Button";
+import { SectionHead, Wrap, buttonClass } from "./Button";
 import { AskLink } from "./ContactButtons";
 import { Link } from "@/i18n/navigation";
 import { getServices } from "@/lib/content";
@@ -46,7 +46,13 @@ export async function Services() {
               </div>
               <div className="flex min-w-0 flex-1 flex-col pt-1 md:px-1.5 md:pt-5">
                 <h3 className="text-[17px] leading-[1.4] font-bold md:text-[19px]">
-                  {s.title}
+                  {s.page ? (
+                    <Link href={s.page} className="hover:underline hover:underline-offset-4">
+                      {s.title}
+                    </Link>
+                  ) : (
+                    s.title
+                  )}
                 </h3>
                 <p className="mt-1 mb-1.5 text-sm leading-relaxed text-muted md:text-[15px]">{s.blurb}</p>
                 <div className="mt-auto">
@@ -65,6 +71,11 @@ export async function Services() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-6 flex justify-center">
+          <Link href="/services" className={buttonClass("outline")}>
+            {t("viewAll")}
+          </Link>
         </div>
       </Wrap>
     </section>
