@@ -3,15 +3,15 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { PublicCategory } from "@/lib/api/types";
+import { catalogPath, QUICK_SERVICE } from "@/lib/catalog-pages";
 import { cn } from "@/lib/utils";
 import { categoryName } from "./category-name";
 import { ModelPicker } from "./model-picker";
 
 /**
  * Car-model navigation for the public catalogue: horizontal chips on phones
- * and tablets, a "shop by car" sidebar from lg up. Plain links
- * (?category=<id>), so a model's page can be shared and the landing page's
- * cards can deep-link straight into it.
+ * and tablets, a "shop by car" sidebar from lg up. Plain links to each
+ * model's own page (/products/<slug>).
  */
 interface Props {
   categories: PublicCategory[];
@@ -21,10 +21,7 @@ interface Props {
   quickCount: number;
 }
 
-/** ?category= value of the "Quick service" tab, which gathers parts from every car. */
-export const QUICK_SERVICE = "quick-service";
-
-const href = (id: string | undefined) => (id ? { pathname: "/products" as const, query: { category: id } } : "/products");
+const QUICK_PATH = `/products/${QUICK_SERVICE}`;
 
 export async function ModelTabs({ categories, selected, quickCount }: Props) {
   const t = await getTranslations("ProductsPage");
@@ -33,19 +30,19 @@ export async function ModelTabs({ categories, selected, quickCount }: Props) {
 
   const total = categories.reduce((sum, c) => sum + c.count, 0);
   const tabs = [
-    { id: undefined, name: t("allModels"), count: total },
-    ...(quickCount > 0 ? [{ id: QUICK_SERVICE, name: t("quickService"), count: quickCount }] : []),
-    ...categories.map((c) => ({ ...c, name: categoryName(c, locale) })),
+    { id: undefined, href: "/products", name: t("allModels"), count: total },
+    ...(quickCount > 0 ? [{ id: QUICK_SERVICE, href: QUICK_PATH, name: t("quickService"), count: quickCount }] : []),
+    ...categories.map((c) => ({ id: c.id, href: catalogPath(c), name: categoryName(c, locale), count: c.count })),
   ];
 
   return (
-    <nav aria-label={t("models")} className="-mx-5 mb-5 flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:thin] lg:hidden">
+    <nav aria-label={t("models")} className="-mx-5 mb-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:thin] lg:hidden">
       {/* past a handful of models the row is a long swipe: the whole list is one tap away */}
       {categories.length > 6 && (
         <ModelPicker
           label={t("chooseCar")}
           closeLabel={t("closeImage")}
-          choices={tabs.map((c) => ({ key: c.id ?? "all", href: href(c.id), name: c.name, count: c.count, active: c.id === selected }))}
+          choices={tabs.map((c) => ({ key: c.id ?? "all", href: c.href, name: c.name, count: c.count, active: c.id === selected }))}
         />
       )}
       {tabs.map((c) => {
@@ -53,7 +50,7 @@ export async function ModelTabs({ categories, selected, quickCount }: Props) {
         return (
           <Link
             key={c.id ?? "all"}
-            href={href(c.id)}
+            href={c.href}
             aria-current={active ? "page" : undefined}
             dir="auto"
             className={cn(
@@ -98,7 +95,7 @@ export async function ModelSidebar({ categories, selected, quickCount }: Props) 
       <p className="bg-charcoal px-4 py-3.5 text-[15px] font-extrabold text-white">{t("shopByCar")}</p>
       <ul className="overflow-y-auto py-1.5 [scrollbar-width:thin]">
         <li>
-          <Link href={href(undefined)} aria-current={selected === undefined ? "page" : undefined} className={row(selected === undefined)}>
+          <Link href="/products" aria-current={selected === undefined ? "page" : undefined} className={row(selected === undefined)}>
             <span className="grid h-9 w-14 shrink-0 place-items-center rounded-md bg-accent text-xs font-extrabold text-white">
               {t("allShort")}
             </span>
@@ -108,7 +105,7 @@ export async function ModelSidebar({ categories, selected, quickCount }: Props) 
         </li>
         {quickCount > 0 && (
           <li>
-            <Link href={href(QUICK_SERVICE)} aria-current={selected === QUICK_SERVICE ? "page" : undefined} className={row(selected === QUICK_SERVICE)}>
+            <Link href={QUICK_PATH} aria-current={selected === QUICK_SERVICE ? "page" : undefined} className={row(selected === QUICK_SERVICE)}>
               <span className="grid h-9 w-14 shrink-0 place-items-center rounded-md bg-charcoal text-white">
                 <Wrench className="size-[18px]" aria-hidden="true" strokeWidth={2} />
               </span>
@@ -119,7 +116,7 @@ export async function ModelSidebar({ categories, selected, quickCount }: Props) 
         )}
         {categories.map((c) => (
           <li key={c.id}>
-            <Link href={href(c.id)} aria-current={c.id === selected ? "page" : undefined} className={row(c.id === selected)}>
+            <Link href={catalogPath(c)} aria-current={c.id === selected ? "page" : undefined} className={row(c.id === selected)}>
               <span className="relative h-9 w-14 shrink-0">
                 {c.thumbUrl && <Image src={c.thumbUrl} alt="" fill sizes="56px" className="object-contain" unoptimized />}
               </span>

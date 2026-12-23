@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // no "X-Powered-By: Next.js": nothing tells a visitor what serves the site
   poweredByHeader: false,
+  // title, description and canonical link always in <head>: Next streams them into <body>
+  // for crawlers it does not know, and it does not know the AI assistants' ones
+  htmlLimitedBots: /.*/,
   // dev only: Next blocks HMR and dev assets for hostnames other than localhost
   allowedDevOrigins: LAN_HOSTS,
   // this app lives inside a non-git workspace folder; pin the root so Turbopack

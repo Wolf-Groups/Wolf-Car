@@ -27,9 +27,9 @@ describe("catalogue: your cars first", () => {
     ]);
     renderOnSite(<YourCars selected={L8} />);
     expect(await screen.findByText("Your cars")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Leopard 8" })).toHaveAttribute("href", `/products?category=${L8}`);
+    expect(screen.getByRole("link", { name: "Leopard 8" })).toHaveAttribute("href", "/products/byd-leopard-8");
     expect(screen.getByRole("link", { name: "Leopard 8" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "ليوبارد 5" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Leopard 5" })).not.toHaveAttribute("aria-current");
   });
 
   it("asks a signed-in customer without cars to add one", async () => {

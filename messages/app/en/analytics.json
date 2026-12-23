@@ -72,7 +72,19 @@
     "packages": "Packages",
     "about": "About us",
     "privacy": "Privacy policy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "services": "Services",
+    "services/ppf": "Service: PPF",
+    "services/window-tinting": "Service: tinting",
+    "services/car-programming": "Service: programming",
+    "services/polishing-ceramic-coating": "Service: polish and ceramic",
+    "services/maintenance": "Service: maintenance",
+    "services/home-service": "Service: home service",
+    "branches": "Branches",
+    "branches/bin-omran": "Bin Omran branch",
+    "branches/al-gharrafa": "Al Gharrafa branch",
+    "products/quick-service": "Quick service",
+    "refund-policy": "Refund policy"
   },
   "devices": "Devices",
   "deviceNames": {

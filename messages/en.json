@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Wolf Car Auto Services | Accessories, Maintenance & Programming in Qatar",
-    "description": "Wolf Car: specialists in Chinese cars, serving all makes. Accessories, PPF paint protection, insulation & tinting, ECU programming, spare parts and maintenance in Al Gharrafa and Bin Omran, with home service available."
+    "title": "Wolf Car Qatar | Chinese Car Accessories, Parts & Programming",
+    "description": "Wolf Car in Doha: accessories, parts and programming for Leopard, Jetour, Tank and Haval, plus PPF, tinting and maintenance for every car, with home service."
   },
   "SkipLink": "Skip to content",
   "Brand": {
@@ -79,7 +79,8 @@
   "Services": {
     "label": "Our Services",
     "title": "Everything your car needs, in one place",
-    "body": "Services are available at both branches."
+    "body": "Services are available at both branches, except PPF and tinting, which are at Bin Omran.",
+    "viewAll": "All services and prices"
   },
   "Catalog": {
     "label": "Parts & Accessories",
@@ -122,7 +123,7 @@
   "Branches": {
     "label": "Our Branches",
     "title": "Choose the branch nearest you",
-    "body": "Both branches offer all services."
+    "body": "PPF and tinting are at Bin Omran, everything else is at both branches."
   },
   "Booking": {
     "label": "Booking",
@@ -157,14 +158,16 @@
     "termsLink": "Terms",
     "refundLink": "Refund policy",
     "salehSnap": "Saleh's daily Snapchat",
-    "snapAria": "Saleh on Snapchat"
+    "snapAria": "Saleh on Snapchat",
+    "servicesTitle": "Our services",
+    "carsTitle": "Parts and accessories"
   },
   "StickyBar": {
     "aria": "Quick contact"
   },
   "ProductsPage": {
-    "metaTitle": "Products | Wolf Car Auto Services",
-    "metaDescription": "Parts and accessories for Chinese cars and more, with prices in QAR. Add to your cart and order on WhatsApp from Wolf Car Bin Omran.",
+    "metaTitle": "Chinese Car Accessories and Parts in Qatar, with Prices | Wolf Car",
+    "metaDescription": "Accessories and spare parts for Leopard, Jetour, Tank, Haval, ROX and more in Qatar, priced by car model. Order on WhatsApp, fitted at the branch or at home.",
     "label": "Parts & Accessories",
     "title": "All parts & accessories",
     "body": "Prices in QAR. Add what you need to your cart and send the order to our Bin Omran branch on WhatsApp.",
@@ -327,7 +330,7 @@
     "branchCancelled": "The branch cancelled this order. Call us if you didn't expect this."
   },
   "Packages": {
-    "metaTitle": "Packages and services | Wolf Car Auto Services",
+    "metaTitle": "PPF, Tint and Ceramic Packages, with Prices | Wolf Car Qatar",
     "metaDescription": "Paint protection film, window tint, ceramic, polish and paint, with prices in QAR for sedan and SUV. Order on WhatsApp from our Bin Omran branch.",
     "label": "Packages and services",
     "title": "Protection, tint and care for your car",
@@ -499,5 +502,165 @@
     "carsLoadError": "We couldn't load the car list. Please try again.",
     "yourCars": "Your cars",
     "pickYourCar": "Add your car to see its parts first"
+  },
+  "Breadcrumbs": {
+    "home": "Home",
+    "aria": "Breadcrumb"
+  },
+  "ServicePages": {
+    "hub": "Services",
+    "hubTitle": "Car services at Wolf Car",
+    "hubBody": "We specialize in Chinese cars and serve every make, at Al Gharrafa, Bin Omran and your home. Pick a service to see its prices and details.",
+    "hubMetaTitle": "Car Services in Qatar, with Prices | Wolf Car",
+    "hubMetaDescription": "Prices for PPF, window tinting, programming, polishing, ceramic coating, oil change and maintenance at Wolf Car, at Al Gharrafa, Bin Omran or your home.",
+    "label": "Wolf Car services",
+    "whatsapp": "Ask on WhatsApp",
+    "whatsappBranch": "WhatsApp {branch}",
+    "book": "Book an appointment",
+    "message": "I'd like to ask about {topic}.",
+    "price": "Price",
+    "service": "Service",
+    "part": "Part",
+    "pricesTitle": "Prices",
+    "pricesNote": "Prices in QAR, as they are in our catalogue today.",
+    "forBody": "{table}, {body}",
+    "ppfTable": "PPF prices",
+    "tintTable": "Tinting prices",
+    "glassTable": "Glass protection",
+    "careTable": "Polishing and ceramic prices",
+    "programmingTable": "{make} programming",
+    "wolfOsTitle": "WolfOS, our app for the car",
+    "wolfOsBody": "Our own app for Chinese cars, for a year or for life. The price is for one car.",
+    "wolfOsYear": "One year",
+    "wolfOsLife": "Lifetime",
+    "wolfOsLink": "More about WolfOS",
+    "kinds": {
+      "oils": "Oils and fluids",
+      "brakes": "Brakes, suspension and wheels",
+      "engine": "Engine and gearbox",
+      "checks": "Checks",
+      "other": "Other work"
+    },
+    "quickLink": "Oil, filter and brake pad prices under Quick Service",
+    "includesTitle": "What does a full package include?",
+    "includesCoupon": "Every full package also comes with a {amount} coupon for accessories, programming, or oil and filter changes.",
+    "orderLink": "Order from the packages page",
+    "whereTitle": "At home or at the branch?",
+    "whereService": "Service",
+    "whereHome": "At your home",
+    "whereBranch": "At the branch",
+    "yes": "Yes",
+    "no": "No",
+    "whereRows": {
+      "accessories": "Accessory fitting",
+      "programming": "Programming",
+      "tinting": "Tinting and insulation",
+      "ppf": "PPF"
+    },
+    "whereBoth": "Al Gharrafa and Bin Omran",
+    "whereBinOmran": "Bin Omran",
+    "faqTitle": "Common questions",
+    "otherTitle": "Other services",
+    "carsTitle": "Parts and accessories by car",
+    "details": "Details and prices",
+    "from": "from {price}",
+    "sourcesTitle": "Official sources",
+    "newTab": "(opens in a new tab)"
+  },
+  "CarPage": {
+    "title": "{car} accessories and parts",
+    "metaTitle": "{car} Accessories and Parts in Qatar, with Prices | Wolf Car",
+    "metaDescription": "{count, plural, one {# product} other {# products}} for the {car} in Qatar, from {min} QAR: {kinds}. Fitted at our branches or at your home.",
+    "metaPlain": "{car} accessories and spare parts in Qatar from Wolf Car. Fitted at Al Gharrafa, Bin Omran or your home, ordered on WhatsApp.",
+    "body": "{count, plural, one {# product} other {# products}} for this car, from {min} QAR. Add what you need to the cart or order on WhatsApp, and we fit it at the branch or at your home.",
+    "lineMetaTitle": "{name} in Qatar, with Prices | Wolf Car",
+    "lineMetaDescription": "{count, plural, one {# product} other {# products}}: {name} in Qatar from {min} QAR. Order on WhatsApp from Wolf Car at Al Gharrafa and Bin Omran.",
+    "lineMetaPlain": "{name} in Qatar from Wolf Car at Al Gharrafa and Bin Omran. Prices in QAR, ordered on WhatsApp.",
+    "lineBody": "{count, plural, one {# product} other {# products}} from {min} QAR. Prices in QAR, order on WhatsApp.",
+    "pricesTitle": "{car} accessory and part prices",
+    "pricesBody": "What we have now, from {min} to {max} QAR, by kind of part.",
+    "linePricesTitle": "Price list",
+    "linePricesBody": "What we have now, from {min} to {max} QAR.",
+    "all": "All products",
+    "group": "{count, plural, one {# part} other {# parts}} · from {price} QAR",
+    "types": {
+      "chassis": "Chassis braces",
+      "tailgate": "Remote tailgate",
+      "softClose": "Soft-close doors",
+      "service": "Filters, oils and spark plugs",
+      "brakes": "Brake pads and discs",
+      "roof": "Roof racks and off-road gear",
+      "steps": "Side steps and door sills",
+      "cabin": "Cabin trims and gear knobs",
+      "electronics": "Dash cams and electronics",
+      "screens": "Screen protectors and frames",
+      "lights": "Lights",
+      "badges": "Badges and stickers",
+      "keys": "Keys and key covers",
+      "shades": "Sunshades and curtains",
+      "storage": "Storage boxes and organisers",
+      "console": "Console mats and cup holders",
+      "spoilers": "Rear spoilers",
+      "fenders": "Fender flares and mud flaps",
+      "bumpers": "Bumpers, grilles and body kits",
+      "covers": "Handle, mirror and fuel-cap covers",
+      "wheels": "Wheel spacers and spare covers",
+      "seats": "Floor mats and seat covers",
+      "other": "Other parts"
+    },
+    "servicesTitle": "{car} services at Wolf Car",
+    "programmingTitle": "{car} programming prices",
+    "faqTitle": "Questions about the {car}",
+    "faqPriceQ": "How much are {car} accessories in Qatar?",
+    "faqPriceA": "From {min} to {max} QAR depending on the part. In stock now: {kinds}.",
+    "faqKind": "{kind} from {price} QAR",
+    "faqFitQ": "Do you fit {car} accessories?",
+    "faqFitA": "Yes, at our Al Gharrafa and Bin Omran branches, or at your home as part of our home service. The fee depends on the area.",
+    "faqProgramQ": "Do you program the {car}?",
+    "faqProgramA": "Yes, at the branch or at your home. {list}.",
+    "faqProgramItem": "{name} is {price} QAR",
+    "faqPpfQ": "How much is PPF for the {car}?",
+    "faqPpfA": "Full protection for an SUV is {min} to {max} QAR depending on the package, and front protection starts at {front} QAR. It is fitted at our Bin Omran branch.",
+    "faqPayQ": "Can I pay in installments?",
+    "faqPayA": "Yes, with PayLater: 4 installments for orders from 300 to 5,999 QAR, 6 installments from 6,000 to 9,999 QAR, and 12 installments for orders of 10,000 QAR or more.",
+    "relatedTitle": "Parts and accessories for other cars",
+    "homeLink": "Service details and prices",
+    "quickTitle": "Filters, oils and brake pads for every car",
+    "quickMetaTitle": "Filters, Oils and Brake Pads for Chinese Cars in Qatar | Wolf Car",
+    "quickMetaDescription": "Prices for oil, air and cabin filters, oils and brake pads for Leopard, Jetour, Tank, Haval, ROX and more in Qatar. Order on WhatsApp, fitted at Wolf Car.",
+    "qar": "{price} QAR",
+    "from": "from {price} QAR",
+    "kindsSeparator": ", ",
+    "jump": "See the price list"
+  },
+  "BranchPages": {
+    "hub": "Branches",
+    "hubTitle": "Wolf Car branches in Qatar",
+    "hubBody": "Two branches, in Bin Omran and Al Gharrafa. PPF and tinting are at Bin Omran, everything else is at both.",
+    "hubMetaTitle": "Wolf Car Branches in Qatar: Bin Omran and Al Gharrafa",
+    "hubMetaDescription": "Where to find Wolf Car in Bin Omran and Al Gharrafa Souq, with phone and WhatsApp numbers, opening hours and the services at each branch.",
+    "label": "Wolf Car branch",
+    "address": "Address",
+    "hours": "Opening hours",
+    "phone": "Phone",
+    "weekdays": "Saturday to Thursday",
+    "weekdayHours": "10 AM to 11 PM",
+    "friday": "Friday",
+    "fridayHours": "4 PM to 11 PM",
+    "directions": "Directions on Google Maps",
+    "reviews": "The branch's Google reviews",
+    "servicesTitle": "Services at this branch",
+    "faqTitle": "Questions about the branch",
+    "otherBranch": "The other branch",
+    "accessories": "Accessories and spare parts",
+    "accessoriesBlurb": "The parts catalogue by car model, with prices.",
+    "message": "I'd like to visit the branch and ask about:"
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "body": "The link may have changed or the product may be gone. Start from your car model or our services.",
+    "products": "Parts & Accessories",
+    "services": "Our services",
+    "home": "Home page"
   }
 }
